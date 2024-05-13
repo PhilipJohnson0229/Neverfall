@@ -102,7 +102,7 @@ public class GameManager : MonoBehaviour, ISaveManager
         LoadLostCurrency(_data);
     }
 
-    public void SaveData(ref GameData _data)
+    public void SaveData(GameData _data)
     {
         _data.lostCurrencyAmount = lostCurrencyAmount;
         _data.lostCurrencyX = player.position.x;

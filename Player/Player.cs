@@ -69,7 +69,7 @@ public class Player : Entity
         aimSword = new PlayerAimSwordState(this, stateMachine, "AimSword");
         catchSword = new PlayerCatchSwordState(this, stateMachine, "CatchSword");
         blackHole = new PlayerBlackholeState(this, stateMachine, "Jump");
-        deadState = new PlayerDeadState(this, stateMachine, "Die");
+        deadState = new PlayerDeadState(this, stateMachine, "Death");
     }
 
     protected override void Start()

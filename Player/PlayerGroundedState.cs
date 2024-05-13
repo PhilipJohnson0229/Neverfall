@@ -45,7 +45,7 @@ public class PlayerGroundedState : PlayerState
             stateMachine.ChangeState(player.aimSword);
         }
 
-        if (Input.GetKeyDown(KeyCode.I) && player.skill.parry.parryUnlocked) 
+        if (Input.GetKeyDown(KeyCode.I) /*&& player.skill.parry.parryUnlocked*/) 
         {
             stateMachine.ChangeState(player.counterAttack);
         }

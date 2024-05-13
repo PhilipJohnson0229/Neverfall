@@ -12,9 +12,9 @@ public class IceAndFire_Effect : ItemEffect
     {
         Player player = PlayerManager.instance.player;
 
-        bool thirdAttack = player.primaryAttackState.comboCounter == 2;
+        bool weaponArt = player.primaryAttackState.comboCounter == 2;
 
-        if (thirdAttack)
+        if (weaponArt)
         {
             GameObject newIceAndFire = Instantiate(iceAndFirePrefab, _respawnPosition.position, player.transform.rotation);
             newIceAndFire.GetComponent<Rigidbody>().velocity = new Vector2(xVelocity * player.facingDir, 0);

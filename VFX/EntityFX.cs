@@ -46,6 +46,8 @@ public class EntityFX : MonoBehaviour
                 originalMats.Add(renderer, renderer.material);
             }
         }
+
+        player = PlayerManager.instance.player;
     }
 
     public void CreatePopUpText(string _text)
@@ -62,7 +64,7 @@ public class EntityFX : MonoBehaviour
 
     public void IgniteFxFor(float _seconds)
     {
-        //igniteFx.Play();
+        igniteFx.Play();
 
         InvokeRepeating("IgniteColorFx", 0, .3f);
         Invoke("CancelColorChange", _seconds);
@@ -70,7 +72,7 @@ public class EntityFX : MonoBehaviour
 
     public void ChillFxFor(float _seconds)
     {
-        //chillFx.Play();
+        chillFx.Play();
         InvokeRepeating("ChillColorFx", 0, .3f);
         Invoke("CancelColorChange", _seconds);
     }
@@ -78,7 +80,7 @@ public class EntityFX : MonoBehaviour
 
     public void ShockFxFor(float _seconds)
     {
-        //shockFx.Play();
+        shockFx.Play();
         InvokeRepeating("ShockColorFx", 0, .3f);
         Invoke("CancelColorChange", _seconds);
     }
@@ -155,10 +157,10 @@ public class EntityFX : MonoBehaviour
         foreach (var renderer in mr)
         {
             renderer.material.color = Color.white;
-        } 
-        /*igniteFx.Stop();
+        }
+        igniteFx.Stop();
         chillFx.Stop();
-        shockFx.Stop();*/
+        shockFx.Stop();
     }
 
     public void CreateHitFx(Transform _target, bool _critical)

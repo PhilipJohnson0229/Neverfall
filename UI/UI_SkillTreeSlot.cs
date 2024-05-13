@@ -88,7 +88,7 @@ public class UI_SkillTreeSlot : MonoBehaviour , IPointerEnterHandler , IPointerE
         }
     }
 
-    public void SaveData(ref GameData _data)
+    public void SaveData(GameData _data)
     {
         Debug.Log("Trying to save skills");
         if (_data.skillTree.TryGetValue(skillName, out bool value))

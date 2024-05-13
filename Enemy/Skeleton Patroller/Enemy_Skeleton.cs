@@ -18,7 +18,6 @@ public class Enemy_Skeleton : Enemy
 
         skeletonIdleState = new SkeletonIdleState(stateMachine, this, "Idle", this);
         skeletonMoveState = new SkeletonMoveState(stateMachine, this, "Move", this);
-        //Move is used for the battle state because this is where we approach the player
         skeletonBattleState = new SkeletonBattleState(stateMachine, this, "Move", this);
         skeletonAttackState = new SkeletonAttackState(stateMachine, this, "Attack", this);
         skeletonStunState = new SkeletonStunnedState(stateMachine, this, "Stunned", this);
@@ -34,7 +33,7 @@ public class Enemy_Skeleton : Enemy
     protected override void Update()
     {
         base.Update();
-        stateMachine.currentState.Update();
+        //stateMachine.currentState.Update();
     }
 
     public override bool CanBeStunned()

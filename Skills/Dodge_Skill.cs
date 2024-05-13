@@ -32,12 +32,12 @@ public class Dodge_Skill : Skill
 
     private void UnlockDodge()
     {
-        if (unlockDodgeButton.unlocked && !dodgeUnlocked)
+        /*if (unlockDodgeButton.unlocked && !dodgeUnlocked)
         {
             player.stats.evasion.AddModifier(evasionAmount);
             Inventory.instance.UpdateStatsUI();
             dodgeUnlocked = true;
-        }
+        }*/
     }
 
     private void UnlockMirageDodge()

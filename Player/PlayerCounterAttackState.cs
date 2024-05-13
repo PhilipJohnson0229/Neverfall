@@ -38,11 +38,11 @@ public class PlayerCounterAttackState : PlayerState
         foreach (var hit in colliders)
         {
 
-            /*if (hit.GetComponent<Arrow_Controller>() != null)
+            if (hit.GetComponent<Arrow_Controller>() != null)
             {
                 hit.GetComponent<Arrow_Controller>().FlipArrow();
                 SuccesfulCounterAttack();
-            }*/
+            }
 
 
             if (hit.GetComponent<Enemy>() != null)

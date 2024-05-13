@@ -166,6 +166,14 @@ public class Entity : MonoBehaviour
         facingLeft = !facingLeft;
         HandleRotation(facingDir);
     }
+
+    public virtual void SetupDefailtFacingDir(int _direction)
+    {
+        facingDir = _direction;
+
+        if (facingDir == -1)
+            facingLeft = true;
+    }
     #endregion
 
     public bool IsGroundDetected() => Physics.Raycast(groundCheck.position, Vector3.down, groundCheckDistance, whatIsGround);
