@@ -28,9 +28,6 @@ public class UI_HealthBar : MonoBehaviour
 
     private void OnDisable()
     {
-        //if (entity != null)
-            //entity.onFlipped -= FlipUI;
-
         if (myStats != null)
             myStats.onHealthChanged -= UpdateHealthUI;
     }

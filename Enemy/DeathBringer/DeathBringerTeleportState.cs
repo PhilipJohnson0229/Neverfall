@@ -26,10 +26,8 @@ public class DeathBringerTeleportState : EnemyState
 
         if (triggerCalled)
         {
-            enemy.FindPosition();
             if (enemy.CanDoSpellCast())
             {
-                
                 stateMachine.ChangeState(enemy.spellCastState);
             }
             else

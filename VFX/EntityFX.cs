@@ -37,7 +37,7 @@ public class EntityFX : MonoBehaviour
 
     protected virtual void Start()
     {
-        mr = GetComponentsInChildren<SkinnedMeshRenderer>();
+        //mr = GetComponentsInChildren<SkinnedMeshRenderer>();
 
         if(mr.Length > 0)
         {
