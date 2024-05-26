@@ -21,6 +21,8 @@ public class DeathBringerAttackState : EnemyState
         base.Exit();
 
         enemy.lastTimeAttacked = Time.time;
+
+        enemy.SetZeroVelocity();
     }
 
     public override void Update()

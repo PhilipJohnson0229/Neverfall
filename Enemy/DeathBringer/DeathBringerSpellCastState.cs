@@ -30,7 +30,6 @@ public class DeathBringerSpellCastState : EnemyState
         if (CanCast())
             enemy.CastSpell();
 
-
         if (amountOfSpells <= 0)
             stateMachine.ChangeState(enemy.idleState);
     }

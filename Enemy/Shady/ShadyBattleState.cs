@@ -42,7 +42,7 @@ public class ShadyBattleState : EnemyState
             stateTimer = enemy.battleTime;
 
             if (enemy.IsPlayerDetected() &&
-                Vector3.Distance(
+                 Vector3.Distance(
                     enemy.transform.position, player.transform.position
                     ) < enemy.attackDistance)
                 enemy.stats.KillEntity(); // this enteres dead state which triggers explosion + drop items and souls

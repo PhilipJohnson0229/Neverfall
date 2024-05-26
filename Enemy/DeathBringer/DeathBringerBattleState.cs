@@ -19,8 +19,8 @@ public class DeathBringerBattleState : EnemyState
 
         player = PlayerManager.instance.player.transform;
 
-        //if (player.GetComponent<PlayerStats>().isDead)
-            //stateMachine.ChangeState(enemy.moveState);
+        if (player.GetComponent<PlayerStats>().isDead)
+            stateMachine.ChangeState(enemy.idleState);
 
 
     }
@@ -34,7 +34,7 @@ public class DeathBringerBattleState : EnemyState
             stateTimer = enemy.battleTime;
 
             if (enemy.IsPlayerDetected() && 
-                Vector3.Distance(player.transform.position, enemy.transform.position) 
+                Mathf.Abs(Vector3.Distance(player.transform.position, enemy.transform.position))
                 < enemy.attackDistance)
             {
                 if (CanAttack())
@@ -50,10 +50,9 @@ public class DeathBringerBattleState : EnemyState
             moveDir = -1;
 
         if (enemy.IsPlayerDetected() && enemy.IsPlayerDetected() && 
-            Vector3.Distance(player.transform.position, enemy.transform.position) 
+            Mathf.Abs(Vector3.Distance(player.transform.position, enemy.transform.position)) 
             < enemy.attackDistance - .1f)
             return;
-
         enemy.SetVelocity(enemy.moveSpeed * moveDir, rb.velocity.y);
     }
 

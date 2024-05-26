@@ -18,8 +18,6 @@ public class DeathBringerIdleState : EnemyState
 
         stateTimer = enemy.idleTime;
         player = PlayerManager.instance.player.transform;
-
-
     }
 
     public override void Exit()
@@ -30,16 +28,17 @@ public class DeathBringerIdleState : EnemyState
     public override void Update()
     {
         base.Update();
+        enemy.SetZeroVelocity();
 
-        if (Vector2.Distance(player.transform.position, enemy.transform.position) < 7)
+        if (Mathf.Abs(Vector3.Distance(player.transform.position, enemy.transform.position)) < 7)
             enemy.bossFightBegun = true;
 
-
-        if (Input.GetKeyDown(KeyCode.V))
-            stateMachine.ChangeState(enemy.teleportState);
-
         if (stateTimer < 0 && enemy.bossFightBegun)
+        {
             stateMachine.ChangeState(enemy.battleState);
+            Debug.Log("were trying to move now");
+        }
+            
 
     }
 }
